@@ -1,0 +1,62 @@
+<div class="layout">
+  <header class="toolbar">
+    <h1>{{ title() }}</h1>
+    <div class="hint">
+      Generates fake data (100k+) and renders it in Google Maps using Supercluster +
+      supercluster-googlemaps-adapter.
+    </div>
+  </header>
+
+  <div class="content">
+    <section class="panel">
+      <label>Google Maps API key (optional, not stored)</label>
+      <input
+        type="text"
+        [value]="apiKey()"
+        (input)="onTextInput(apiKey.set.bind(apiKey), $event)"
+        placeholder="Optional: paste a local API key"
+      />
+
+      <div class="hint" style="margin-top: 8px;font-size: 13px;">
+        Without a key, Google may still render the map with a “For development purposes only” watermark.
+      </div>
+
+      <label>Marker count (1 - 500000)</label>
+      <input
+        type="number"
+        min="1"
+        max="500000"
+        [value]="markerCount()"
+        (input)="onNumberInput(markerCount.set.bind(markerCount), $event, 1, 500000)"
+      />
+
+      <div class="row">
+        <div>
+          <label>Radius (px)</label>
+          <input
+            type="number"
+            min="1"
+            max="200"
+            [value]="radiusPx()"
+            (input)="onNumberInput(radiusPx.set.bind(radiusPx), $event, 1, 200)"
+          />
+        </div>
+      </div>
+
+      <button (click)="onLoadClick()" [disabled]="isBusy()">
+        {{ isBusy() ? 'Loading…' : 'Load map + clusters' }}
+      </button>
+
+      <div class="status">{{ status() }}</div>
+    </section>
+
+    <section class="map">
+      <div #mapContainer class="map-inner"></div>
+
+      @if (!mapInitialized()) {
+        <div class="map-placeholder">
+        </div>
+      }
+    </section>
+  </div>
+</div>
